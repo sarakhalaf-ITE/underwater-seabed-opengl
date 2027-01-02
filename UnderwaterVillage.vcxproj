@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<ItemGroup Label="ProjectConfigurations">
+<ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+<ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+</ItemGroup>
+<PropertyGroup Label="Globals"><VCProjectVersion>17.0</VCProjectVersion><ProjectGuid>{7A1C3E52-9B4D-4F6A-8C21-5D0E2B9A4F10}</ProjectGuid><RootNamespace>UnderwaterVillage</RootNamespace><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+<PropertyGroup Label="Vcpkg"><VcpkgEnabled>false</VcpkgEnabled><VcpkgEnableManifest>false</VcpkgEnableManifest></PropertyGroup>
+<PropertyGroup Label="LocalLibraries">
+<NupenglInclude>$(USERPROFILE)\.nuget\packages\nupengl.core\0.1.0.1\build\native\include</NupenglInclude>
+<NupenglLib>$(USERPROFILE)\.nuget\packages\nupengl.core\0.1.0.1\build\native\lib\x64</NupenglLib>
+<NupenglBin>$(USERPROFILE)\.nuget\packages\nupengl.core.redist\0.1.0.1\build\native\bin\x64</NupenglBin>
+<StbInclude>C:\vcpkg\vcpkg-master\installed\x86-windows\include</StbInclude>
+</PropertyGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet><UseDebugLibraries>true</UseDebugLibraries></PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet><UseDebugLibraries>false</UseDebugLibraries></PropertyGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+<PropertyGroup><LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory><DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor></PropertyGroup>
+<ItemDefinitionGroup><ClCompile><AdditionalIncludeDirectories>$(NupenglInclude);$(StbInclude);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories><PreprocessorDefinitions>NOMINMAX;GLFW_DLL;%(PreprocessorDefinitions)</PreprocessorDefinitions><WarningLevel>Level3</WarningLevel><LanguageStandard>stdcpp17</LanguageStandard><SDLCheck>true</SDLCheck><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
+<Link><SubSystem>Console</SubSystem><AdditionalLibraryDirectories>$(NupenglLib);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories><AdditionalDependencies>glew32.lib;glfw3dll.lib;opengl32.lib;xaudio2.lib;ole32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+<PostBuildEvent><Command>xcopy /y /i /e "$(ProjectDir)Shaders" "$(OutDir)Shaders"
+xcopy /y /i /e "$(ProjectDir)Textures" "$(OutDir)Textures"
+xcopy /y /i /e "$(ProjectDir)Sounds" "$(OutDir)Sounds"
+xcopy /y /i /e "$(ProjectDir)Models" "$(OutDir)Models"
+copy /y "$(NupenglBin)\glew32.dll" "$(OutDir)"
+copy /y "$(NupenglBin)\glfw3.dll" "$(OutDir)"</Command></PostBuildEvent></ItemDefinitionGroup>
+<ItemGroup>
+<ClCompile Include="src\Application.cpp" />
+<ClCompile Include="src\Camera.cpp" />
+<ClCompile Include="src\Bubble.cpp" />
+<ClCompile Include="src\Audio.cpp" />
+<ClCompile Include="src\Hud.cpp" />
+<ClCompile Include="src\House.cpp" />
+<ClCompile Include="src\Model.cpp" />
+<ClCompile Include="src\Fish.cpp" />
+<ClCompile Include="src\Flora.cpp" />
+<ClCompile Include="src\Environment.cpp" />
+<ClCompile Include="src\Lighting.cpp" />
+<ClCompile Include="src\Main.cpp" />
+<ClCompile Include="src\Mesh.cpp" />
+<ClCompile Include="src\Shader.cpp" />
+<ClCompile Include="src\Texture.cpp" />
+</ItemGroup>
+<ItemGroup>
+<ClInclude Include="src\Application.h" />
+<ClInclude Include="src\Camera.h" />
+<ClInclude Include="src\Bubble.h" />
+<ClInclude Include="src\Audio.h" />
+<ClInclude Include="src\Hud.h" />
+<ClInclude Include="src\House.h" />
+<ClInclude Include="src\Model.h" />
+<ClInclude Include="src\Fish.h" />
+<ClInclude Include="src\Flora.h" />
+<ClInclude Include="src\Environment.h" />
+<ClInclude Include="src\Lighting.h" />
+<ClInclude Include="src\Mesh.h" />
+<ClInclude Include="src\MiniMath.h" />
+<ClInclude Include="src\Shader.h" />
+<ClInclude Include="src\Texture.h" />
+</ItemGroup>
+<ItemGroup>
+<None Include="Shaders\background.frag" />
+<None Include="Shaders\background.vert" />
+<None Include="Shaders\rays.frag" />
+<None Include="Models\README.txt" />
+<None Include="Models\LICENSE_underwater-habitat-dome.txt" />
+<None Include="Models\house.obj" />
+<None Include="Models\underwater-habitat-dome.mtl" />
+<None Include="Models\underwater-habitat-dome_body_basecolor.jpg" />
+<None Include="Models\underwater-habitat-dome_body_metallic-underwater-habitat-dome_body_roughness_metallic.jpg" />
+<None Include="Models\underwater-habitat-dome_body_metallic-underwater-habitat-dome_body_roughness_roughness.jpg" />
+<None Include="Models\underwater-habitat-dome_body_normal.jpg" />
+<None Include="Models\underwater-habitat-dome_hatch_basecolor.jpg" />
+<None Include="Models\underwater-habitat-dome_hatch_metallic-underwater-habitat-dome_hatch_roughness_metallic.jpg" />
+<None Include="Models\underwater-habitat-dome_hatch_metallic-underwater-habitat-dome_hatch_roughness_roughness.jpg" />
+<None Include="Models\underwater-habitat-dome_hatch_normal.jpg" />
+<None Include="Textures\wood.png" />
+<None Include="Textures\plaster.png" />
+<None Include="Textures\brick.png" />
+<None Include="Sounds\ambient.wav" />
+<None Include="Sounds\bubbles.wav" />
+<None Include="Sounds\reef.wav" />
+<None Include="Sounds\cave.wav" />
+<None Include="Shaders\scene.frag" />
+<None Include="Shaders\scene.vert" />
+</ItemGroup>
+<ItemGroup>
+<None Include="Textures\rock.png" />
+<None Include="Textures\sand.png" />
+</ItemGroup>
+<ItemGroup>
+<None Include="vcpkg.json" />
+</ItemGroup>
+<Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
